@@ -156,32 +156,6 @@ Sesuai proposal, luaran proyek meliputi:
 6. Materi presentasi dan demonstrasi sistem.
 7. File konfigurasi atau skrip pendukung yang relevan.
 
-## Struktur Repository
-
-Struktur berikut merupakan **struktur yang direncanakan** untuk mengorganisasi dokumen dan hasil proyek. Folder dapat ditambahkan sesuai kebutuhan pelaksanaan.
-
-```text
-.
-├── README.md
-├── docs/
-│   ├── proposal/
-│   ├── laporan-akhir/
-│   └── referensi/
-├── benchmark/
-│   ├── windows/
-│   ├── ubuntu/
-│   ├── debian/
-│   ├── konfigurasi/
-│   └── scripts/
-├── data/
-│   ├── mentah/
-│   ├── olahan/
-│   └── templat/
-├── analisis/
-├── bukti-pengujian/
-│   └── screenshot/
-└── presentasi/
-```
 
 ## Referensi dan Dokumentasi Tools
 
