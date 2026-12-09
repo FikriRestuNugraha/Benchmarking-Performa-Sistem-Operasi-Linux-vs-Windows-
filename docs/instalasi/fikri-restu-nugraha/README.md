@@ -1,4 +1,4 @@
-# Bukti Instalasi Tools Benchmark — Fikri Restu Nugraha
+# Bukti Instalasi Tools Benchmark
 
 Dokumentasi ini berisi bukti pemasangan dan pemeriksaan awal tools pada laptop milik **Fikri Restu Nugraha** untuk Proyek 7 — Benchmark Performa Sistem Operasi (Linux vs Windows).
 
