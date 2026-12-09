@@ -1,4 +1,4 @@
-# Bukti Instalasi Tools Benchmark
+# Bukti Instalasi Tools Benchmark — Kelompok 1
 
 Dokumentasi ini berisi bukti pemasangan dan pemeriksaan awal tools pada salah satu perangkat yang digunakan oleh anggota **Kelompok 1** untuk Proyek 7 — Benchmark Performa Sistem Operasi (Linux vs Windows).
 
