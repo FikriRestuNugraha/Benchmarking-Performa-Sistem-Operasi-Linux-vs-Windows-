@@ -61,35 +61,19 @@ sensors
 
 ### Ubuntu
 
-**01 — Pembaruan daftar paket dan ringkasan perintah instalasi**
+**01 — Perintah instalasi paket benchmark dan monitoring**
 
-![Bukti Ubuntu 01](Linux/01-apt-update-dan-perintah-instalasi.webp)
+![Perintah instalasi Ubuntu](Linux/01-perintah-instalasi.webp)
 
-**02 — Paket yang akan dipasang dan proses pengunduhan**
+**02 — Verifikasi versi tools dan pembacaan sensor**
 
-![Bukti Ubuntu 02](Linux/02-daftar-paket-dan-pengunduhan.webp)
-
-**03 — Proses unpack paket**
-
-![Bukti Ubuntu 03](Linux/03-proses-unpack-paket.webp)
-
-**04 — Konfigurasi dan penyelesaian instalasi paket**
-
-![Bukti Ubuntu 04](Linux/04-konfigurasi-paket.webp)
-
-**05 — Pemeriksaan versi tools dan pembacaan sensor**
-
-![Bukti Ubuntu 05](Linux/05-verifikasi-versi-dan-sensor.webp)
-
-**06 — Detail pembacaan sensor perangkat**
-
-![Bukti Ubuntu 06](Linux/06-detail-sensor.webp)
+![Verifikasi tools Ubuntu](Linux/02-verifikasi-versi-tools.webp)
 
 ### Windows
 
 **PassMark PerformanceTest 11.1 — aplikasi berhasil dibuka**
 
-![Bukti PassMark Windows](Windows/01-passmark-performance-test-11-1.webp)
+![PassMark Windows](Windows/01-passmark-performance-test-11-1.webp)
 
 ## 4. Catatan teknis sebelum benchmark resmi
 
