@@ -1,6 +1,6 @@
 # Bukti Instalasi Tools Benchmark
 
-Dokumentasi ini berisi bukti pemasangan dan pemeriksaan awal tools pada laptop milik **Fikri Restu Nugraha** untuk Proyek 7 — Benchmark Performa Sistem Operasi (Linux vs Windows).
+Dokumentasi ini berisi bukti pemasangan dan pemeriksaan awal tools pada salah satu perangkat yang digunakan oleh anggota **Kelompok 1** untuk Proyek 7 — Benchmark Performa Sistem Operasi (Linux vs Windows).
 
 > **Status:** instalasi dan verifikasi awal tools. Belum ada benchmark resmi yang dijalankan dan belum ada hasil performa yang dianalisis.
 
@@ -87,7 +87,7 @@ sensors
 
 ## 5. Batas cakupan dokumentasi
 
-Folder ini hanya mencatat **instalasi serta verifikasi awal alat pada perangkat Fikri**. Folder ini tidak memuat:
+Folder ini hanya mencatat **instalasi serta verifikasi awal alat pada salah satu perangkat anggota Kelompok 1**. Folder ini tidak memuat:
 - hasil benchmark CPU, RAM, atau disk;
 - grafik perbandingan;
 - analisis performa Windows dan Ubuntu; atau
