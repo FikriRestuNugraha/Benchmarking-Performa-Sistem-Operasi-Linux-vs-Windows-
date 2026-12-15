@@ -245,7 +245,7 @@ Pada Linux, `stress-ng` melaporkan memori tersedia hanya ±0,93 – 1,42 GB, sed
 ## 8. Struktur Folder
 
 ```
-minggu-13/
+Benchmark CPU & RAM/
 ├── README.md        # laporan ini
 ├── charts/          # grafik hasil benchmark CPU & RAM
 └── screenshots/
