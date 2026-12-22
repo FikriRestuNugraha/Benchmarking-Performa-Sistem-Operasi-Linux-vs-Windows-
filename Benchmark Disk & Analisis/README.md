@@ -113,7 +113,7 @@ Pengujian lain mengganti `--rw` menjadi `write`, `randread`, atau `randwrite`. U
 | stress-ng | 2 | 1418,53 bogo ops/s | - |
 | stress-ng | 4 | 1941,45 bogo ops/s | - |
 
-![Skalabilitas CPU Linux](../Progres%204/Dokumentasi/Grafik/02-cpu-linux.png)
+![Skalabilitas CPU Linux](Dokumentasi/Grafik/02-cpu-linux.png)
 
 - Pada sysbench, dua thread menghasilkan 1,59 kali performa satu thread (efisiensi sekitar 79%), disertai kenaikan latensi.
 - Pada stress-ng, empat worker hanya 1,37 kali dari dua worker. Bogo ops per detik CPU time turun dari 709,15 menjadi 500,95 (sekitar 29%).
@@ -137,7 +137,7 @@ Pengujian lain mengganti `--rw` menjadi `write`, `randread`, atau `randwrite`. U
 | JSON Parsing (MB/s) | 311 | 770 | 2,48× |
 | XML Parsing (MB/s) | 439 | 991 | 2,26× |
 
-![CPU Mark Windows](../Progres%204/Dokumentasi/Grafik/05-cpu-windows.png)
+![CPU Mark Windows](Dokumentasi/Grafik/05-cpu-windows.png)
 
 Peningkatan multi thread bergantung pada jenis beban. Angka PassMark tidak boleh dibandingkan langsung dengan events/s sysbench karena algoritma dan satuannya berbeda.
 
@@ -152,7 +152,7 @@ Peningkatan multi thread bergantung pada jenis beban. Angka PassMark tidak boleh
 | stress-ng vm | 2 worker, 50% (468,76 MB total) | 44752,41 bogo ops/s |
 | stress-ng vm | 1 worker, 1 GB | 57484,46 bogo ops/s |
 
-![Pengaruh ukuran blok](../Progres%204/Dokumentasi/Grafik/03-memory-blok.png)
+![Pengaruh ukuran blok](Dokumentasi/Grafik/03-memory-blok.png)
 
 - Blok 1 MiB sekitar 2,69 kali lebih cepat daripada blok 1 KiB. Blok kecil membutuhkan jauh lebih banyak operasi untuk jumlah data yang sama, sehingga overhead per operasi lebih besar.
 - Total data 2 GB dan 10 GB memberi hasil hampir sama. Namun uji 2 GB hanya berjalan 0,19 detik, sehingga uji 10 GB lebih layak dipakai.
@@ -183,7 +183,7 @@ Nilai write PassMark (2806 MB/s) tidak dapat dibandingkan langsung dengan sysben
 | Random read (4 KiB) | 299 MB/s (285 MiB/s) | 73,1k | 217 µs |
 | Random write (4 KiB) | 194 MB/s (185 MiB/s) | 47,5k | 334 µs |
 
-![Hasil fio](../Progres%204/Dokumentasi/Grafik/04-fio-linux.png)
+![Hasil fio](Dokumentasi/Grafik/04-fio-linux.png)
 
 - Akses sequential jauh lebih tinggi bandwidth-nya daripada random karena data dipindahkan dalam blok besar.
 - Pada random read, pemakaian CPU proses fio mencapai hampir 100% satu core (usr 25,90% + sys 74,03%). Artinya hasil random read kemungkinan dibatasi CPU, bukan hanya SSD.
@@ -206,7 +206,7 @@ Nilai write PassMark (2806 MB/s) tidak dapat dibandingkan langsung dengan sysben
 | Sequential read | 895 MB/s | 901 MB/s | < 1% |
 | Sequential write | 680 MB/s | 682 MB/s | < 1% |
 
-![Perbandingan disk](../Progres%204/Dokumentasi/Grafik/01-disk-sequential.png)
+![Perbandingan disk](Dokumentasi/Grafik/01-disk-sequential.png)
 
 Perbandingan ini bersifat **indikatif** karena parameter fio dan PassMark tidak sama. Hasil random 4 KiB tidak dibandingkan karena fio memakai queue depth 16, sedangkan PassMark `4KQD1` memakai queue depth 1.
 
@@ -248,78 +248,78 @@ Pembacaan `sensors` menunjukkan suhu package 48 °C, tiap core 49 °C, dan NVMe 
 
 **sysbench cpu 1 thread**
 
-![sysbench cpu 1 thread](../Progres%204/Dokumentasi/Linux/01-sysbench-cpu-1-thread.png)
+![sysbench cpu 1 thread](Dokumentasi/Linux/01-sysbench-cpu-1-thread.png)
 
 **sysbench cpu 2 thread**
 
-![sysbench cpu 2 thread](../Progres%204/Dokumentasi/Linux/02-sysbench-cpu-2-thread.png)
+![sysbench cpu 2 thread](Dokumentasi/Linux/02-sysbench-cpu-2-thread.png)
 
 **stress ng cpu 2 worker**
 
-![stress ng cpu 2 worker](../Progres%204/Dokumentasi/Linux/03-stress-ng-cpu-2-worker.png)
+![stress ng cpu 2 worker](Dokumentasi/Linux/03-stress-ng-cpu-2-worker.png)
 
 **stress ng cpu 4 worker**
 
-![stress ng cpu 4 worker](../Progres%204/Dokumentasi/Linux/04-stress-ng-cpu-4-worker.png)
+![stress ng cpu 4 worker](Dokumentasi/Linux/04-stress-ng-cpu-4-worker.png)
 
 **sysbench memory 2g blok 1m**
 
-![sysbench memory 2g blok 1m](../Progres%204/Dokumentasi/Linux/05-sysbench-memory-2g-blok-1m.png)
+![sysbench memory 2g blok 1m](Dokumentasi/Linux/05-sysbench-memory-2g-blok-1m.png)
 
 **sysbench memory 10g blok 1m**
 
-![sysbench memory 10g blok 1m](../Progres%204/Dokumentasi/Linux/06-sysbench-memory-10g-blok-1m.png)
+![sysbench memory 10g blok 1m](Dokumentasi/Linux/06-sysbench-memory-10g-blok-1m.png)
 
 **sysbench memory 10g blok 1k**
 
-![sysbench memory 10g blok 1k](../Progres%204/Dokumentasi/Linux/07-sysbench-memory-10g-blok-1k.png)
+![sysbench memory 10g blok 1k](Dokumentasi/Linux/07-sysbench-memory-10g-blok-1k.png)
 
 **stress ng vm 1 worker 50%**
 
-![stress ng vm 1 worker 50%](../Progres%204/Dokumentasi/Linux/08-stress-ng-vm-1-worker-50persen.png)
+![stress ng vm 1 worker 50%](Dokumentasi/Linux/08-stress-ng-vm-1-worker-50persen.png)
 
 **stress ng vm 2 worker 50%**
 
-![stress ng vm 2 worker 50%](../Progres%204/Dokumentasi/Linux/09-stress-ng-vm-2-worker-50persen.png)
+![stress ng vm 2 worker 50%](Dokumentasi/Linux/09-stress-ng-vm-2-worker-50persen.png)
 
 **stress ng vm 1 worker 1g**
 
-![stress ng vm 1 worker 1g](../Progres%204/Dokumentasi/Linux/10-stress-ng-vm-1-worker-1g.png)
+![stress ng vm 1 worker 1g](Dokumentasi/Linux/10-stress-ng-vm-1-worker-1g.png)
 
 **fio sequential read**
 
-![fio sequential read](../Progres%204/Dokumentasi/Linux/11-fio-sequential-read.png)
+![fio sequential read](Dokumentasi/Linux/11-fio-sequential-read.png)
 
 **fio sequential write**
 
-![fio sequential write](../Progres%204/Dokumentasi/Linux/12-fio-sequential-write.png)
+![fio sequential write](Dokumentasi/Linux/12-fio-sequential-write.png)
 
 **fio random read**
 
-![fio random read](../Progres%204/Dokumentasi/Linux/13-fio-random-read.png)
+![fio random read](Dokumentasi/Linux/13-fio-random-read.png)
 
 **fio random write**
 
-![fio random write](../Progres%204/Dokumentasi/Linux/14-fio-random-write.png)
+![fio random write](Dokumentasi/Linux/14-fio-random-write.png)
 
 **lm sensors suhu cpu**
 
-![lm sensors suhu cpu](../Progres%204/Dokumentasi/Linux/15-lm-sensors-suhu-cpu.png)
+![lm sensors suhu cpu](Dokumentasi/Linux/15-lm-sensors-suhu-cpu.png)
 
 ### 9.2 Windows
 
 **passmark cpu single thread**
 
-![passmark cpu single thread](../Progres%204/Dokumentasi/Windows/01-passmark-cpu-single-thread.png)
+![passmark cpu single thread](Dokumentasi/Windows/01-passmark-cpu-single-thread.png)
 
 **passmark cpu multi thread**
 
-![passmark cpu multi thread](../Progres%204/Dokumentasi/Windows/02-passmark-cpu-multi-thread.png)
+![passmark cpu multi thread](Dokumentasi/Windows/02-passmark-cpu-multi-thread.png)
 
 **passmark memory mark**
 
-![passmark memory mark](../Progres%204/Dokumentasi/Windows/03-passmark-memory-mark.png)
+![passmark memory mark](Dokumentasi/Windows/03-passmark-memory-mark.png)
 
 **passmark disk mark**
 
-![passmark disk mark](../Progres%204/Dokumentasi/Windows/04-passmark-disk-mark.png)
+![passmark disk mark](Dokumentasi/Windows/04-passmark-disk-mark.png)
