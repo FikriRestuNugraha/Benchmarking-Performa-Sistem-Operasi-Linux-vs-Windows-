@@ -203,5 +203,3 @@ Suhu puncak CPU package selama pemantauan 78 °C.
 | 13 | Benchmark CPU dan RAM |
 | 14 | Benchmark disk dan analisis |
 | 15 | Dokumentasi dan presentasi |
-- Nurhalizah, A. P., Ramdani, I. N., & Imelda, I. (2026). *Analisis komparatif overhead kinerja CPU pada lingkungan bare metal, Docker container, dan KVM virtual machine berbasis Linux Ubuntu.* Jurnal Algoritma, 23(1). https://doi.org/10.33364/algoritma/v.23-1.3411
-- Verano, D. A., & Purnamasari, E. (2025). *Benchmarking kinerja sistem operasi Linux dan Windows dalam pengelolaan proses dan memori.* SMARTICS Journal, 11(2). https://doi.org/10.21067/smartics.v11i2.13850
