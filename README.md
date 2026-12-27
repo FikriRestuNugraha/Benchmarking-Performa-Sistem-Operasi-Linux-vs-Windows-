@@ -1,170 +1,207 @@
-# Proyek 7 — Benchmark Performa Sistem Operasi (Linux vs Windows)
+# Proyek 7: Benchmarking Performa Sistem Operasi (Linux vs Windows)
 
-Repositori Kelompok 1 untuk proyek Mata Kuliah **Sistem Operasi**.
+Final project mata kuliah **Sistem Operasi**, Kelompok 1, Program Studi Teknik Informatika, Universitas Maritim Raja Ali Haji (2026).
 
-Proyek ini bertujuan mengukur dan membandingkan kinerja **CPU, RAM, dan disk storage** pada Windows 11 dan distribusi Linux (Ubuntu dan Debian). Pengujian menggunakan perangkat benchmark yang sesuai dengan kebutuhan dan kompatibilitas sistem operasi.
+Dosen pengampu: **Ferdi Chahyadi, S.Kom., M.Cs.**
 
-> **Status proyek:** tahap persiapan dan pelaksanaan pengujian sesuai proposal. Parameter final, data hasil benchmark, grafik, dan kesimpulan akan ditambahkan setelah pengujian dilakukan dan diverifikasi.
-
-## Identitas Proyek
-
-| Keterangan | Informasi |
+| Nama | NIM |
 |---|---|
-| Mata kuliah | Sistem Operasi |
-| Proyek | Proyek 7 — Benchmark Performa Sistem Operasi (Linux vs Windows) |
-| Kelompok | 1 |
-| Dosen pengampu | Ferdi Chahyadi, S.Kom., M.Cs. |
-| Program studi | Teknik Informatika |
-| Institusi | Universitas Maritim Raja Ali Haji |
-| Tahun | 2026 |
+| Yazira Sartika | 2501020103 |
+| Raihan Parsa Ahza Hamizan | 2501020104 |
+| Virtuando Jagad Saputrana | 2501020106 |
+| Fikri Restu Nugraha | 2501020109 |
+| Almand Zaky. S | 2501020114 |
 
-## Anggota Kelompok
+## Ringkasan Hasil
+Proyek ini mengukur performa CPU, RAM, dan disk pada Debian dan Windows 11 di satu laptop yang sama.
 
-Nama dan NIM mengikuti proposal.
+| Pengujian | Linux (Debian) | Windows 11 | Keterangan |
+|---|---:|---:|---|
+| PassMark CPU Single Thread | 877 | 466 | Linux 1,88× |
+| PassMark CPU Multi Thread | 2517 | 1297 | Linux 1,94× |
+| PassMark Memory Mark | 758 | 633 | Linux sekitar 20% lebih tinggi |
+| Sequential read | 895 MB/s | 901 MB/s | Selisih kurang dari 1% |
+| Sequential write | 680 MB/s | 682 MB/s | Selisih kurang dari 1% |
 
-| No. | Nama | NIM |
-|---:|---|---|
-| 1 | Yazira Sartika | 2501020103 |
-| 2 | Raihan Parsa Ahza Hamizan | 2501020104 |
-| 3 | Virtuando Jagad Saputrana | 2501020106 |
-| 4 | Fikri Restu Nugraha | 2501020109 |
-| 5 | Almand Zaky.S | 2501020114 |
+> Setiap konfigurasi hanya diuji satu kali, pada satu laptop, dengan build PassMark dan waktu uji yang berbeda. Disk diuji dengan alat berbeda (fio dan PassMark). Hasil ini **tidak membuktikan** Linux selalu lebih cepat daripada Windows.
 
-Pembagian tanggung jawab teknis dapat disesuaikan dengan kebutuhan pelaksanaan dan koordinasi kelompok.
+## Rumusan Masalah dan Tujuan
 
-## Latar Belakang dan Tujuan
+**Rumusan masalah**
+1. Bagaimana performa CPU, RAM, dan disk pada Linux dan Windows?
+2. Bagaimana pengaruh jumlah thread atau worker dan ukuran blok terhadap hasil pengujian?
+3. Apakah metode pengujian yang dipakai sudah adil untuk membandingkan kedua sistem operasi?
 
-Setiap sistem operasi memiliki pendekatan pengelolaan sumber daya yang berbeda. Karena itu, proyek ini melakukan pengujian terukur untuk mengamati performa sistem operasi pada beban kerja yang telah ditentukan.
+**Tujuan**
+1. Mengukur performa CPU, RAM, dan disk pada kedua sistem operasi.
+2. Menyajikan hasil pengujian dalam bentuk tabel dan grafik.
+3. Menganalisis hasil dan menentukan perbaikan pengujian.
 
-Tujuan proyek:
-- Menguji performa CPU, RAM, dan disk pada Windows 11 serta distribusi Linux yang digunakan kelompok.
-- Mengumpulkan dan membandingkan hasil berdasarkan perangkat serta sistem operasi.
-- Mengamati respons sistem ketika diberi beban melalui pengujian stress.
-- Menyajikan hasil dalam tabel, grafik, dan laporan analisis.
-- Mendokumentasikan konfigurasi, langkah kerja, serta hasil agar pengujian dapat ditelusuri kembali.
+## Perancangan Arsitektur
+```mermaid
+flowchart TD
+    HW["Laptop HP 14s-dq0xxx"] --> L["Debian"]
+    HW --> W["Windows 11"]
+    L --> LC["CPU dan RAM: PassMark, sysbench, stress-ng"]
+    L --> LD["Disk: fio"]
+    L --> LS["Suhu: lm-sensors"]
+    W --> WC["CPU, RAM, disk: PassMark"]
+    W --> WS["Stress test dan suhu: OCCT"]
+    LC & LD & LS & WC & WS --> A["Tabel, grafik, dan analisis"]
+```
 
-## Ruang Lingkup
+## Perangkat Uji
+| Komponen | Spesifikasi |
+|---|---|
+| Perangkat | HP Laptop 14s-dq0xxx |
+| Prosesor | Intel Celeron N4120 @ 1,10 GHz, 4 core, 4 thread |
+| RAM | 8 GB DDR4 3200 MT/s |
+| Penyimpanan | SSD NVMe WDC PC SN530 256 GB |
+| Sistem operasi | Debian dan Windows 11 (bergantian) |
 
-Pengujian berfokus pada tiga komponen:
-
-| Komponen | Fokus pengujian | Tools yang direncanakan |
+## Alat Uji
+| Alat | Sistem | Fungsi |
 |---|---|---|
-| CPU | Kinerja pemrosesan berdasarkan workload dan parameter yang sesuai | Sysbench dan/atau alat yang kompatibel |
-| RAM | Operasi memori, termasuk pembacaan/penulisan jika didukung | Sysbench dan/atau alat yang kompatibel |
-| Disk storage | Kecepatan baca/tulis, IOPS, dan latency jika didukung | FIO |
+| PassMark PerformanceTest V12.0 | Linux (Build 17696), Windows (Build 17539) | CPU dan memori; disk di Windows |
+| sysbench 1.0.20 | Linux | CPU dan memori |
+| stress-ng | Linux | Beban CPU dan memori |
+| fio 3.39 | Linux | Disk |
+| lm-sensors | Linux | Suhu perangkat |
+| OCCT Personal 18.0.3 | Windows | Stress test dan pemantauan |
 
-**Stress-ng** direncanakan sebagai alat pendukung untuk memberikan beban dan mengamati respons sistem Linux. Hasil stress test merupakan data pendukung, bukan skor yang dibandingkan langsung dengan skor benchmark dari alat lain.
+Proyek ini memakai alat benchmark yang sudah tersedia.
 
-Tools dan parameter akhir ditentukan setelah instalasi, pemeriksaan kompatibilitas, dan uji coba awal. Pembuatan aplikasi benchmark sendiri bukan fokus proyek.
+## Cara Menjalankan Pengujian (Linux)
+```bash
+sudo apt update
+sudo apt install sysbench stress-ng fio lm-sensors
+```
 
-## Sistem Operasi dan Lingkungan Pengujian
+**CPU**
+```bash
+sysbench cpu --threads=1 --time=60 run
+sysbench cpu --threads=2 --time=60 run
+stress-ng --cpu 2 --timeout 60s --metrics-brief
+stress-ng --cpu 0 --timeout 60s --metrics-brief   # 0 = semua core
+```
 
-Sistem operasi yang menjadi objek proyek:
-- Windows 11
-- Ubuntu
-- Debian
+**RAM**
+```bash
+sysbench memory --memory-total-size=2G --memory-block-size=1M run
+sysbench memory --memory-total-size=10G --memory-block-size=1M run
+sysbench memory --memory-total-size=10G --memory-block-size=1K run
+stress-ng --vm 1 --vm-bytes 50% --timeout 60s --metrics-brief
+stress-ng --vm 2 --vm-bytes 50% --timeout 60s --metrics-brief
+stress-ng --vm 1 --vm-bytes 1G --timeout 60s --metrics-brief
+```
 
-### Metode pengujian
+**Disk** (memakai berkas uji, bukan partisi sistem)
+```bash
+COMMON="--filename=testfile --size=1G --ioengine=libaio --direct=1 --iodepth=16 --runtime=60 --time_based --group_reporting"
+fio --name=sequential-read  --rw=read      --bs=1M $COMMON
+fio --name=sequential-write --rw=write     --bs=1M $COMMON
+fio --name=random-read      --rw=randread  --bs=4k $COMMON
+fio --name=random-write     --rw=randwrite --bs=4k $COMMON
+```
 
-**1. Pengujian utama — Native**
+**Suhu:** `watch -n 2 sensors`
 
-Windows dan Linux dijalankan langsung pada perangkat keras (misalnya dual boot) yang sama. Perbandingan utama diutamakan pada perangkat yang memiliki kedua sistem operasi tersebut agar pengaruh perbedaan hardware dapat dikurangi.
+Di Windows, pengujian dijalankan dari PassMark (CPU Single Threaded, CPU Multi Threaded, Memory Mark, Disk Mark) dan stress test dari OCCT.
 
-**2. Pengujian tambahan — VirtualBox**
+## Hasil Pengujian
 
-Linux yang dijalankan melalui VirtualBox digunakan untuk pengamatan tambahan. Hasil VirtualBox harus dicatat dan dianalisis terpisah dari hasil Native karena alokasi vCPU, RAM, dan storage virtual memengaruhi hasil.
+### CPU di Linux
+| Alat | Thread/worker | Hasil | Latensi rata-rata |
+|---|---:|---:|---:|
+| sysbench | 1 | 1480,71 events/s | 0,67 ms |
+| sysbench | 2 | 2349,62 events/s | 0,85 ms |
+| stress-ng | 2 | 1418,53 bogo ops/s | - |
+| stress-ng | 4 | 1941,45 bogo ops/s | - |
 
-> Hasil dari perangkat yang berbeda tidak boleh dianggap sebagai perbandingan langsung yang setara tanpa mempertimbangkan perbedaan spesifikasi perangkat.
+![Grafik CPU Linux](Benchmark%20Disk%20%26%20Analisis/Dokumentasi/Grafik/02-cpu-linux.png)
 
-## Inventaris Perangkat Pengujian
+Penambahan thread menaikkan performa, tetapi tidak linear: dua thread sysbench menghasilkan 1,59× satu thread.
 
-Spesifikasi berikut disalin dari tabel inventaris proposal dan perlu diperiksa kembali sebelum eksperimen.
+### CPU di Windows
+![Grafik CPU Mark Windows](Benchmark%20Disk%20%26%20Analisis/Dokumentasi/Grafik/05-cpu-windows.png)
 
-| Anggota | Perangkat dan spesifikasi | Lingkungan yang direncanakan |
-|---|---|---|
-| Fikri | MSI Modern 14 C7M; AMD Ryzen 5 7430U; RAM 16 GB; SSD NVMe 512 GB | Windows 11 dan Ubuntu (Native) |
-| Almand | HP Laptop 14s-dq0xxx; Intel Celeron N4120; RAM 8 GB; SSD NVMe 256 GB | Windows 11 dan Debian (Native) |
-| Virtuando | ASUS Vivobook Go E1404FA; AMD Ryzen 5 7520U; RAM 16 GB; SSD NVMe 512 GB | Windows 11 dan Ubuntu (Native) |
-| Raihan | ASUS ROG Zephyrus M15 GU502LW; Intel Core i7-10875H; RAM 16 GB; SSD sekitar 1 TB | Windows 11 dan Ubuntu melalui VirtualBox |
-| Yazira | Lenovo 20XLS06700; AMD Ryzen 5 PRO 5650U; RAM 24 GB; SSD NVMe 512 GB | Windows 11 dan Ubuntu melalui VirtualBox |
+Skor multi thread (1297) adalah 2,78× single thread (466). Di Linux rasionya 2,87× (877 ke 2517).
 
-Catatan:
-- Inventaris merupakan rencana sesuai proposal, bukan hasil verifikasi perangkat terkini.
-- Versi sistem operasi, model storage, serta detail spesifikasi harus diperiksa kembali sebelum pengujian.
-- Konfigurasi mesin virtual (vCPU, RAM, dan penyimpanan) harus ikut didokumentasikan.
+### RAM
+| Sub-test PassMark | Linux | Windows | Linux dibanding Windows |
+|---|---:|---:|---|
+| Memory Mark | 758 | 633 | 20% lebih tinggi |
+| Database (Ops/s) | 1147 | 833 | 38% lebih tinggi |
+| Read Cached (MB/s) | 4580 | 4451 | 3% lebih tinggi |
+| Read Uncached (MB/s) | 3997 | 3310 | 21% lebih tinggi |
+| Write (MB/s) | 4362 | 2806 | 55% lebih tinggi |
+| Latency (ns, lebih kecil lebih baik) | 70,1 | 76,3 | 8% lebih rendah |
+| Threaded Test (MB/s) | 8061 | 6717 | 20% lebih tinggi |
 
-## Metodologi Pengujian
+Pengujian sysbench write di Linux (10 GB): blok 1 MiB menghasilkan 10736,14 MiB/s dan blok 1 KiB 3990,46 MiB/s (sekitar 2,69×).
 
-### 1. Persiapan
+![Grafik ukuran blok memori](Benchmark%20Disk%20%26%20Analisis/Dokumentasi/Grafik/03-memory-blok.png)
 
-- Memeriksa spesifikasi perangkat dan sistem operasi.
-- Memasang Sysbench, FIO, dan Stress-ng sesuai kompatibilitas.
-- Mencatat versi setiap tools.
-- Melakukan uji coba awal untuk memastikan tools berjalan.
-- Menetapkan workload, parameter, durasi, dan metode pencatatan berdasarkan hasil uji coba.
+### Disk
+| Pengujian fio (Linux) | Bandwidth | IOPS | Latensi rata-rata |
+|---|---:|---:|---:|
+| Sequential read (1 MiB) | 895 MB/s | 853 | 18,74 ms |
+| Sequential write (1 MiB) | 680 MB/s | 648 | 24,66 ms |
+| Random read (4 KiB) | 299 MB/s | 73,1 ribu | 217 µs |
+| Random write (4 KiB) | 194 MB/s | 47,5 ribu | 334 µs |
 
-### 2. Pengujian CPU
+![Grafik perbandingan disk sekuensial](Benchmark%20Disk%20%26%20Analisis/Dokumentasi/Grafik/01-disk-sequential.png)
 
-Pengujian mengukur kemampuan prosesor menjalankan workload komputasi. Parameter yang akan ditentukan mencakup jenis workload, jumlah thread, dan durasi pengujian sesuai kemampuan tools.
+PassMark Disk Mark di Windows: skor 9373, Standard Read 901 MB/s, Standard Write 682 MB/s. Hasil random 4 KiB tidak dibandingkan karena queue depth berbeda (fio 16, PassMark 4KQD1 1).
 
-### 3. Pengujian RAM
+### Suhu dan Stress Test
+Linux (lm-sensors, setelah uji fio, bukan suhu puncak): CPU package 48 °C, core 49 °C, NVMe 43,9 °C.
 
-Pengujian mengevaluasi operasi memori, ukuran data, serta kecepatan operasi jika didukung tools. Informasi penggunaan RAM dapat dicatat sebagai data pendukung.
+| OCCT di Windows | Tes CPU | Tes Memory |
+|---|---:|---:|
+| Waktu berjalan | 5 menit 14 detik | 5 menit 29 detik |
+| Beban CPU | 100% | 100% |
+| Suhu CPU package saat screenshot | 59 °C | 58 °C |
+| Error | Tidak ada | Tidak ada |
 
-### 4. Pengujian Disk
+Suhu puncak CPU package selama pemantauan 78 °C.
 
-Pengujian menggunakan FIO atau alat lain yang sesuai untuk mengukur baca/tulis, IOPS, dan latency jika tersedia. Pengujian wajib menggunakan **file uji khusus**, bukan raw disk atau partisi sistem.
-
-### 5. Pengumpulan dan Analisis Data
-
-Setiap hasil dicatat bersama identitas perangkat, sistem operasi, versi tools, konfigurasi, parameter, satuan, dan lingkungan pengujian (Native atau VirtualBox). Data disusun dalam tabel dan grafik, kemudian dianalisis dengan mempertimbangkan spesifikasi perangkat serta kondisi pengujian.
-
-Pengulangan pengujian dilakukan jika memungkinkan. Jumlah pengulangan dan parameter final belum ditetapkan di proposal dan akan diputuskan setelah uji coba awal.
-
-## Prinsip Keadilan dan Keamanan Pengujian
-
-- Gunakan perangkat yang sama untuk perbandingan utama Windows dan Linux Native.
-- Samakan workload dan parameter sejauh didukung oleh tools pada kedua sistem.
-- Catat kondisi pengujian, konfigurasi, versi OS, dan versi tools.
-- Pisahkan data Native dan VirtualBox.
-- Jangan membandingkan hasil dari hardware berbeda tanpa menjelaskan perbedaan spesifikasinya.
-- Tutup aplikasi yang tidak diperlukan dan jaga kondisi pasokan daya tetap stabil.
-- Cadangkan data penting sebelum eksperimen.
-- Pantau suhu dan stabilitas perangkat ketika stress test berjalan.
-- Hentikan pengujian jika suhu berlebihan, perangkat mati mendadak, atau terjadi restart tidak terduga.
-
-## Rencana Jadwal
-
-Jadwal berikut mengikuti proposal proyek.
-
-| Minggu | Aktivitas | Target |
-|---:|---|---|
-| 11 | Membuat proposal | Menetapkan tujuan, ruang lingkup, metode, dan rencana proyek |
-| 12 | Instalasi tools benchmark | Memasang dan memeriksa Sysbench, FIO, Stress-ng; mencatat versi dan melakukan uji coba awal |
-| 13 | Benchmark CPU dan RAM | Menjalankan pengujian serta menyimpan data dan log |
-| 14 | Benchmark disk dan analisis | Menguji disk, melakukan stress test pendukung, mengolah hasil, dan membuat grafik awal |
-| 15 | Dokumentasi dan presentasi | Menyelesaikan laporan, merapikan repository, menyiapkan demonstrasi, dan presentasi akhir |
-
-## Target Luaran
-
-Sesuai proposal, luaran proyek meliputi:
-1. Data hasil pengujian CPU, RAM, dan disk.
-2. Tabel dan grafik perbandingan.
-3. Analisis hasil pengujian.
-4. Dokumentasi spesifikasi perangkat, sistem operasi, tools, dan konfigurasi.
-5. Laporan akhir.
-6. Materi presentasi dan demonstrasi sistem.
-7. File konfigurasi atau skrip pendukung yang relevan.
+## Kesimpulan
+1. Pada pengujian PassMark ini, Linux lebih tinggi untuk CPU (1,88× single thread, 1,94× multi thread) dan memori (1,20×).
+2. Performa disk sekuensial hampir sama, dengan catatan alat dan parameternya berbeda.
+3. Penambahan thread menaikkan performa CPU di Linux, tetapi tidak linear.
+4. Ukuran blok sangat memengaruhi throughput memori.
+5. Pengujian beban berjalan tanpa error selama durasi yang diamati.
+6. Hasil hanya berlaku untuk kondisi yang diuji dan belum dapat digeneralisasi.
 
 
-## Referensi dan Dokumentasi Tools
+## Batasan
+- Data berasal dari satu laptop. Perangkat lain dan lingkungan VirtualBox yang direncanakan di proposal belum termasuk.
+- Aplikasi benchmarking buatan sendiri yang direncanakan di proposal tidak dibuat; pengujian memakai alat yang sudah tersedia.
+- Dokumentasi instalasi di repository dibuat pada laptop lain (MSI Modern 14 C7M, Ubuntu), sehingga versi alatnya dapat berbeda dari laptop uji.
 
-- [Dokumentasi Debian](https://www.debian.org/doc/)
-- [Dokumentasi FIO](https://fio.readthedocs.io/)
-- [Sysbench — GitHub](https://github.com/akopytov/sysbench)
-- [Stress-ng — GitHub](https://github.com/ColinIanKing/stress-ng)
+## Struktur Repository
+```text
+.
+├── Instalasi Benchmarking/          # Bukti instalasi alat di Linux dan Windows
+├── Benchmark CPU & RAM/             # Laporan progres, screenshot, dan grafik CPU serta RAM
+│   ├── charts/
+│   └── screenshots/                 # linux/ dan windows/
+├── Benchmark Disk & Analisis/       # Laporan progres disk dan analisis
+│   └── Dokumentasi/                 # Grafik/, Linux/, Windows/
+├── Laporan Project SO Benchmark.pdf
+├── Proposal Kelompok 1.docx
+└── README.md
+```
 
----
+## Jadwal Pelaksanaan
 
-**Catatan:** README ini menjelaskan rencana berdasarkan proposal Kelompok 1. Hasil benchmark, grafik, dan kesimpulan tidak dicantumkan sebelum eksperimen benar-benar dilakukan dan datanya tersedia.
-
+| Minggu | Aktivitas |
+|---:|---|
+| 11 | Membuat proposal |
+| 12 | Instalasi alat benchmark |
+| 13 | Benchmark CPU dan RAM |
+| 14 | Benchmark disk dan analisis |
+| 15 | Dokumentasi dan presentasi |
+- Nurhalizah, A. P., Ramdani, I. N., & Imelda, I. (2026). *Analisis komparatif overhead kinerja CPU pada lingkungan bare metal, Docker container, dan KVM virtual machine berbasis Linux Ubuntu.* Jurnal Algoritma, 23(1). https://doi.org/10.33364/algoritma/v.23-1.3411
+- Verano, D. A., & Purnamasari, E. (2025). *Benchmarking kinerja sistem operasi Linux dan Windows dalam pengelolaan proses dan memori.* SMARTICS Journal, 11(2). https://doi.org/10.21067/smartics.v11i2.13850
